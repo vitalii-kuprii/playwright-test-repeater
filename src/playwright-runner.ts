@@ -157,6 +157,18 @@ export class PlaywrightTestRunner {
         const outputChannel = vscode.window.createOutputChannel('Playwright Test Repeater');
         outputChannel.show();
 
+        // Ensure we start with a clean blob-report directory so previous runs don't affect merge
+        try {
+            const blobReportDir = path.join(workspacePath, 'blob-report');
+            await this.cleanupBlobReports(blobReportDir, outputChannel);
+            if (!fs.existsSync(blobReportDir)) {
+                fs.mkdirSync(blobReportDir, { recursive: true });
+            }
+            outputChannel.appendLine(`Prepared fresh blob report directory: ${blobReportDir}`);
+        } catch (e) {
+            outputChannel.appendLine(`Warning: could not prepare fresh blob report directory: ${e}`);
+        }
+
         const progress = showProgress ? vscode.window.withProgress({
             location: vscode.ProgressLocation.Notification,
             title: `Running test ${iterations} times`,
