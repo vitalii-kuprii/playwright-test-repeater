@@ -2,7 +2,7 @@
   "name": "playwright-test-repeater",
   "displayName": "Playwright Test Repeater",
   "description": "Repeat Playwright tests multiple times to catch flaky tests with intelligent report merging",
-  "version": "1.0.7",
+  "version": "1.0.9",
   "publisher": "VitaliiKuprii",
   "icon": "icon.png",
   "author": {
@@ -109,8 +109,7 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "package": "vsce package",
-    "publish": "vsce publish",
-    "test-compile": "tsc -p ./ --noEmit"
+    "publish": "vsce publish"
   },
   "devDependencies": {
     "@types/node": "16.x",
